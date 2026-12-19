@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Keystone Plumbing & Electrical — local, tidy, fixed prices</title>
+<meta property="og:image" content="thumb.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f9fb,#0d1218);--ink:light-dark(#14202c,#e8eef4);--soft:light-dark(#eaf0f5,#16202a);
+--mute:light-dark(#55636f,#a9b6c2);--line:light-dark(#d8e1e9,#26323d);
+--main:#163a5f;--main2:#0b2238;--acc:#f28c28;--accink:#14202c;--onmain:#fff;
+--hf:Archivo,system-ui,sans-serif;--bf:Inter,system-ui,sans-serif;--r:8px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--bf);overflow-x:clip}
+h1,h2,h3{font-family:var(--hf);line-height:1.06;margin:0 0 .4em;font-weight:800;letter-spacing:-.02em}
+h1{font-size:clamp(38px,6.2vw,68px)}h2{font-size:clamp(30px,4.2vw,48px)}h3{font-size:20px;line-height:1.2}
+p{margin:0 0 1em}a{color:inherit}
+img{display:block;max-width:100%}
+.w{max-width:1240px;margin:auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 26px;border-radius:var(--r);background:var(--acc);color:var(--accink);font:700 16px var(--bf);text-decoration:none;border:0;cursor:pointer;transition:transform .15s,filter .15s}
+.btn:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.7)}
+.btn:disabled{opacity:.6;cursor:wait;transform:none}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.top{background:var(--main2);color:rgba(255,255,255,.86);font-size:14px}
+.top .w{display:flex;gap:22px;flex-wrap:wrap;min-height:38px;align-items:center}
+.top a{text-decoration:none;margin-left:auto;font-weight:700;color:#fff}
+@media(max-width:700px){.top .hide{display:none}}
+nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .w{display:flex;align-items:center;gap:26px;height:70px}
+.logo{font-family:var(--hf);font-weight:800;font-size:26px;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px;color:var(--main)}
+.logo i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--main);color:#fff;font-style:normal;font-size:18px}
+nav .lk{text-decoration:none;font-weight:600;color:var(--mute)}
+nav .lk:hover{color:var(--ink)}
+@media(max-width:900px){nav .lk{display:none}}
+.logo{white-space:nowrap}
+@media(max-width:600px){nav .btn{min-height:44px;padding:0 16px;font-size:14px}.logo{font-size:22px}.logo i{width:32px;height:32px;font-size:15px}}
+.hero{position:relative;color:#fff;min-height:min(86vh,760px);display:flex;align-items:flex-end;background:#111}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.45) 45%,rgba(0,0,0,.05) 100%),linear-gradient(0deg,rgba(0,0,0,.55),transparent 45%);z-index:1}
+.hero .w{position:relative;z-index:2;width:100%;padding-block:90px 46px}
+.hero h1{max-width:13em}
+.hero .lead{font-size:clamp(17px,1.6vw,20px);max-width:32em;color:rgba(255,255,255,.9)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 44px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:1px;background:rgba(255,255,255,.22);border-radius:var(--r);overflow:hidden;max-width:880px;backdrop-filter:blur(8px)}
+.facts div{background:rgba(0,0,0,.38);padding:16px 18px}
+.facts b{display:block;font-family:var(--hf);font-size:21px}
+.facts span{font-size:14px;color:rgba(255,255,255,.8)}
+@media(max-width:600px){.facts{grid-template-columns:repeat(3,minmax(0,1fr))}.facts div{padding:12px 10px}.facts b{font-size:16px}.facts span{font-size:12.5px;line-height:1.3;display:block}.hero .w{padding-block:70px 28px}.cta{margin:20px 0 28px}}
+section{padding:96px 0}
+.kick{color:var(--main);font-weight:700;margin-bottom:10px;display:block}
+.split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;align-items:center}
+.split img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:calc(var(--r)*1.6)}
+@media(max-width:860px){.split{grid-template-columns:1fr;gap:30px}}
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 28px;margin-top:26px}
+.feat b{display:block;font-size:17px;margin-bottom:2px}
+.feat p{color:var(--mute);font-size:15px;margin:0}
+@media(max-width:520px){.feat{grid-template-columns:1fr}}
+.soft{background:var(--soft)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:28px}
+.head p{color:var(--mute);max-width:34em;margin:0}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:18px;scrollbar-width:thin}
+.tab{flex:none;min-height:44px;padding:0 18px;border-radius:40px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px var(--bf);cursor:pointer}
+.tab[aria-selected=true]{background:var(--main);border-color:var(--main);color:#fff}
+.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:0 48px}
+.it{display:flex;gap:14px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line)}
+.it .nm{flex:1}
+.it .nm b{font-weight:700;font-size:17px}
+.it small{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+.it .pr{font-weight:800;color:var(--main);white-space:nowrap;font-size:17px}
+.it .pick{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--main);font-size:20px;cursor:pointer;line-height:1}
+.it .pick:hover{background:var(--main);color:#fff}
+.band{position:relative;color:#fff;background:#111;overflow:hidden}
+.band>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.band:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.05),rgba(0,0,0,.72) 60%);z-index:1}
+.band .w{position:relative;z-index:2;display:flex;justify-content:flex-end;padding-block:120px}
+.band .box{max-width:520px}
+.band p{color:rgba(255,255,255,.88);font-size:18px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px}
+.st{background:var(--bg);border-radius:var(--r);padding:26px;border:1px solid var(--line)}
+.st em{font-style:normal;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--main);color:#fff;font-weight:800;margin-bottom:16px}
+.st p{color:var(--mute);margin:0;font-size:15px}
+.faq{max-width:860px}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;font-weight:700;font-size:18px;padding:16px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--main);font-size:24px;line-height:1}
+details[open] summary:after{content:"–"}
+details p{color:var(--mute);margin:0 0 18px}
+.book{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:start}
+@media(max-width:900px){.book{grid-template-columns:1fr}}
+.info{display:grid;gap:18px;margin-top:24px}
+.info>div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center}
+.info i{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--soft);color:var(--main);font-style:normal}
+.info i svg{width:22px;height:22px}
+.info b{display:block}.info span{color:var(--mute);font-size:15px}
+form{background:var(--soft);border-radius:calc(var(--r)*1.4);padding:30px;display:grid;gap:16px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:520px){.row{grid-template-columns:1fr}form{padding:22px}}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,select,textarea{font:16px var(--bf);padding:13px 15px;border-radius:calc(var(--r)*.7);border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:50px;width:100%}
+textarea{min-height:90px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--main);outline:2px solid color-mix(in srgb,var(--main) 30%,transparent);outline-offset:0}
+.err{color:#c62828;font-size:14px;font-weight:600;min-height:0}
+.small{font-size:13px;color:var(--mute);margin:0}
+.done{background:var(--soft);border-radius:calc(var(--r)*1.4);padding:34px;display:none}
+.done.on{display:block}
+.done .ok{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#1f9d55;color:#fff;font-size:30px;margin-bottom:16px}
+.done dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:18px 0 22px}
+.done dt{color:var(--mute)}.done dd{margin:0;font-weight:700}
+footer{background:var(--main2);color:rgba(255,255,255,.78);padding:60px 0 30px;font-size:15px}
+footer .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:30px}
+footer b{color:#fff;display:block;margin-bottom:8px}
+footer .logo{color:#fff;margin:0 0 10px}
+footer .logo i{background:#fff;color:var(--main2)}
+footer a{text-decoration:none}
+.legal{border-top:1px solid rgba(255,255,255,.15);margin-top:40px;padding-top:20px;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;font-size:13px}
+.legal a{opacity:.7}
+.fab{position:fixed;right:16px;bottom:16px;z-index:30;display:none;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+@media(max-width:700px){.fab{display:inline-flex}}
+/* owner panel */
+#adm{position:fixed;inset:0;z-index:50;background:var(--bg);overflow:auto;display:none}
+#adm.on{display:block}
+#adm header{position:sticky;top:0;background:var(--main2);color:#fff;z-index:2}
+#adm header .w{display:flex;align-items:center;gap:14px;min-height:64px;flex-wrap:wrap}
+#adm header b{font-size:18px;margin-right:auto}
+#adm header button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid rgba(255,255,255,.4);background:none;color:#fff;font:600 15px var(--bf);cursor:pointer}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px;margin:24px 0}
+.kpi div{background:var(--soft);border-radius:14px;padding:16px 18px}
+.kpi b{display:block;font-size:30px;font-family:var(--hf);color:var(--main)}
+.kpi span{color:var(--mute);font-size:14px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.tools input{max-width:320px;flex:1 1 220px}
+.cards{display:grid;gap:12px;padding-bottom:60px}
+.card{border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 20px}
+.card h4{margin:0;font-size:18px}
+.card .meta{color:var(--mute);font-size:14px}
+.card .ph{font-weight:800;font-size:17px;text-decoration:none;color:var(--main)}
+.card .acts{display:flex;gap:8px;flex-wrap:wrap;grid-column:1/-1}
+.card .acts button{min-height:40px;padding:0 14px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px var(--bf);cursor:pointer}
+.card .acts button[aria-pressed=true]{background:var(--main);border-color:var(--main);color:#fff}
+.pill{display:inline-block;padding:2px 10px;border-radius:20px;font-size:13px;font-weight:700}
+.p-yangi{background:#fff3cd;color:#7a5600}.p-tasdiq{background:#d7f5e1;color:#14622f}.p-bekor{background:#f1f1f1;color:#666}
+.lock{max-width:520px;margin:12vh auto;text-align:center;padding:0 20px}
+.lock .ic{font-size:44px}
+.empty{padding:50px 20px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:14px}
+@media(max-width:600px){.card{grid-template-columns:1fr}}
+.hero{overflow:hidden}
+.hero>img{transform-origin:60% 40%;will-change:transform}
+.hero .w{will-change:transform,opacity}
+.hero:after{content:"";position:absolute;inset:0;background:#000;opacity:var(--dim,0);z-index:1;pointer-events:none}
+.reel{position:relative;padding:0;height:calc(var(--n) * 100svh + 60svh);background:#000;color:#fff}
+.reel .stage{position:sticky;top:0;height:100svh;overflow:hidden}
+.reel figure{position:absolute;inset:0;margin:0;opacity:0;will-change:opacity,transform}
+.reel figure:first-child{opacity:1}
+.reel figure img{width:100%;height:100%;object-fit:cover;display:block}
+.reel .stage:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.2) 45%,rgba(0,0,0,0) 70%);pointer-events:none}
+.reel .cap{position:absolute;z-index:2;left:0;right:0;bottom:clamp(40px,10vh,110px);opacity:0;will-change:opacity,transform}
+.reel .cap:first-of-type{opacity:1}
+.reel .cap h2{font-size:clamp(34px,5.4vw,72px);max-width:12em;margin:0 0 .25em}
+.reel .cap p{font-size:clamp(17px,1.5vw,20px);max-width:30em;color:rgba(255,255,255,.88);margin:0}
+.reel .rail{position:absolute;z-index:3;right:clamp(16px,3vw,40px);top:50%;transform:translateY(-50%);display:grid;gap:10px}
+.reel .rail i{display:block;width:3px;height:34px;border-radius:2px;background:rgba(255,255,255,.28);overflow:hidden;position:relative}
+.reel .rail i b{position:absolute;inset:0;background:var(--acc);transform-origin:top;transform:scaleY(0)}
+@media(prefers-reduced-motion:reduce){.reel{height:auto}.reel .stage{position:relative;height:auto;display:grid}.reel figure,.reel .cap{position:relative;opacity:1!important;transform:none!important;inset:auto}.reel figure{height:70svh}.reel .cap{bottom:auto;padding:24px 0 48px}.reel .stage:after,.reel .rail{display:none}}
+</style>
+</head>
+<body>
+<div class="top"><div class="w"><span class="hide">Covering Bristol & surrounding areas</span><span>Mon–Fri 8am–6pm · 24/7 emergencies</span><a href="tel:+447700900461">+44 7700 900461</a></div></div>
+<nav><div class="w">
+ <a class="logo" href="#"><i>K</i>Keystone</a>
+ <a class="lk" href="#about">About</a><a class="lk" href="#prices">Prices</a><a class="lk" href="#how">How it works</a><a class="lk" href="#faq">FAQ</a>
+ <a class="btn" href="#book">Book a visit</a>
+</div></nav>
+
+<header class="hero">
+ <img src="van.jpg" alt="A white van with a ladder on the roof parked on a street of red-brick terraced houses" fetchpriority="high">
+ <div class="w">
+  <h1>Plumbing and electrics, fixed properly the first time</h1>
+  <p class="lead">Leaks, boilers, sockets and safety certificates. Clear prices before we start, and we leave your home as tidy as we found it.</p>
+  <div class="cta"><a class="btn" href="#book">Book a visit</a><a class="btn ghost" href="#prices">See prices</a></div>
+  <div class="facts"><div><b>Same day</b><span>when we can</span></div><div><b>Fixed prices</b><span>agreed upfront</span></div><div><b>24/7</b><span>emergency line</span></div></div>
+ </div>
+</header>
+
+<section class="reel" style="--n:3" aria-label="A look inside"><div class="stage"><figure><img src="plumber.jpg" alt="A plumber fixing pipes under a sink" loading="eager"></figure><figure><img src="electric.jpg" alt="An electrician testing a fuse box" loading="lazy"></figure><figure><img src="van.jpg" alt="Our van outside a terraced house" loading="lazy"></figure><div class="cap"><div class="w"><h2>Fixed at the price we agreed</h2><p>We find the problem, tell you the cost, and only start once you're happy.</p></div></div><div class="cap"><div class="w"><h2>Tested, certified, tidied up</h2><p>Electrical work is tested before we leave, with certificates emailed the same day.</p></div></div><div class="cap"><div class="w"><h2>On your street, on time</h2><p>We give you a time slot and text when we're 20 minutes away.</p></div></div><div class="rail" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i></div></div></section>
+<section id="about"><div class="w split">
+ <img src="plumber.jpg" alt="A plumber fixing pipes under a kitchen sink" loading="lazy">
+ <div>
+  <span class="kick">About us</span>
+  <h2>Local, reliable, no surprises</h2>
+  <p>A small local team who turn up when we say we will. We explain the problem, give you a price, and only start when you're happy with it.</p>
+  <div class="feat"><div><b>Price before work</b><p>You approve the cost before we start</p></div><div><b>Tidy work</b><p>Dust sheets down, mess cleared away</p></div><div><b>Photos of the job</b><p>Before and after, sent to your phone</p></div><div><b>12-month guarantee</b><p>On all our workmanship</p></div></div>
+ </div>
+</div></section>
+
+<section class="soft" id="prices"><div class="w">
+ <div class="head"><div><span class="kick">Prices</span><h2>Jobs & prices</h2></div><p>Most jobs are fixed price. Bigger jobs get a free written quote.</p></div>
+ <div class="tabs" role="tablist" id="tabs"></div>
+ <div class="list" id="list" role="tabpanel"></div>
+</div></section>
+
+
+<section id="how"><div class="w">
+ <div class="head"><div><span class="kick">How it works</span><h2>From request to fixed</h2></div></div>
+ <div class="steps"><div class="st"><em>1</em><h3>Tell us the problem</h3><p>Pick the job, a day and your postcode</p></div><div class="st"><em>2</em><h3>We call you back</h3><p>Usually within the hour, with a rough price</p></div><div class="st"><em>3</em><h3>We fix it</h3><p>Fixed price agreed before any work starts</p></div><div class="st"><em>4</em><h3>Pay and relax</h3><p>Card or bank transfer, receipt by email</p></div></div>
+</div></section>
+
+<section class="soft" id="faq"><div class="w">
+ <div class="head"><div><span class="kick">FAQ</span><h2>Good questions</h2></div></div>
+ <div class="faq"><details><summary>Do you charge for quotes?</summary><p>No. Quotes for bigger jobs are free and written down.</p></details><details><summary>How fast can you come out?</summary><p>Often the same day for urgent jobs, and within 2–3 days for everything else.</p></details><details><summary>What areas do you cover?</summary><p>Bristol and anywhere within about 15 miles.</p></details><details><summary>Do you do emergency call-outs?</summary><p>Yes, 24/7 for leaks, no heating and power cuts. Please call rather than book online.</p></details><details><summary>How do I pay?</summary><p>Card on the day or bank transfer. No cash needed.</p></details></div>
+</div></section>
+
+<section id="book"><div class="w book">
+ <div>
+  <span class="kick">Book a visit</span>
+  <h2>Request a visit</h2>
+  <p>Tell us what's wrong and when suits you. We'll call back to confirm.</p>
+  <div class="info">
+   <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></i><div><b>Address</b><span>Bristol and within 15 miles (BS1–BS16)</span></div></div>
+   <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i><div><b>Opening hours</b><span>Mon–Fri 8am–6pm, Sat 9am–1pm. Emergency call-outs 24/7</span></div></div>
+   <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></i><div><b>Phone</b><span><a href="tel:+447700900461">+44 7700 900461</a></span></div></div>
+  </div>
+ </div>
+ <div>
+  <form id="f" novalidate>
+   <div class="row">
+    <label>Your name<input id="f_name" name="name" autocomplete="name" required placeholder="e.g. Sarah"></label>
+    <label>Mobile number<input id="f_phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+44 7___ ______"></label>
+   </div>
+   <label>Job<select id="f_svc" name="svc"></select></label>
+   <div class="row">
+    <label>Date<input id="f_date" name="date" type="date" required></label>
+    <label>Time<select id="f_time" name="time"></select></label>
+   </div>
+   <label>Postcode<input id="f_pc" name="postcode" data-x="Postcode" autocomplete="postal-code" placeholder="e.g. BS6 5AB" maxlength="9"></label>
+   <label>Notes (optional)<textarea id="f_note" name="note" placeholder="e.g. leaking under the kitchen sink since this morning"></textarea></label>
+   <div class="err" id="err" role="alert"></div>
+   <button class="btn" id="sb" type="submit">Request visit</button>
+   <p class="small">Your details only go to Keystone and are used just to confirm your booking.</p>
+  </form>
+  <div class="done" id="done" role="status" aria-live="polite"></div>
+ </div>
+</div></section>
+
+<footer><div class="w">
+ <div class="g">
+  <div><a class="logo" href="#"><i>K</i>Keystone</a><p>Plumbing and electrical work across Bristol.</p></div>
+  <div><b>Explore</b><a href="#about">About</a><br><a href="#prices">Prices</a><br><a href="#how">How it works</a><br><a href="#faq">FAQ</a></div>
+  <div><b>Contact</b>Bristol and within 15 miles (BS1–BS16)<br><a href="tel:+447700900461">+44 7700 900461</a><br>Mon–Fri 8am–6pm · 24/7 emergencies</div>
+  <div><b>Follow us</b>Instagram: @keystone.bristol<br>Facebook: Keystone Plumbing & Electrical</div>
+ </div>
+ <div class="legal"><span>© 2026 Keystone</span></div>
+</div></footer>
+<a class="btn fab" href="#book">Book a visit</a>
+
+<div id="adm" aria-label="Bookings panel">
+ <header><div class="w"><b>Keystone — Job requests</b><button type="button" id="cp">Copy list</button><button type="button" id="ax">Back to site</button></div></header>
+ <div class="w" id="ab"><div class="lock"><div class="ic">⏳</div><p>Loading…</p></div></div>
+</div>
+
+<script>
+{
+const D={"list": {"Plumbing": [["Call-out + first hour", "Diagnosis and small repairs", 75], ["Leak repair", "Pipes, joints, under-sink", "from £90"], ["Tap replacement", "Kitchen or bathroom, fitting only", "from £95"], ["Toilet repair", "Flush, cistern, fill valve", "from £85"], ["Radiator fitting", "New or replacement", "from £180"], ["Boiler service", "Annual safety check", 85]], "Electrical": [["Extra socket", "Single or double", "from £95"], ["Light fitting", "Swap or new pendant", "from £70"], ["EICR safety certificate", "Landlords and home sales", "from £150"], ["Fuse box upgrade", "New consumer unit", "from £450"], ["EV charger install", "Supply and fit", "from £850"]], "Emergency": [["Emergency call-out", "Leaks, no heating, power cuts · 24/7", 120], ["Burst pipe", "Make safe and repair", "from £120"], ["Blocked drain", "Sinks, toilets, outside drains", "from £95"]]}, "choices": [["Plumbing", ["Call-out + first hour", "Leak repair", "Tap replacement", "Toilet repair", "Radiator fitting", "Boiler service"]], ["Electrical", ["Extra socket", "Light fitting", "EICR safety certificate", "Fuse box upgrade", "EV charger install"]], ["Emergency", ["Emergency call-out", "Burst pipe", "Blocked drain"]]], "pick": true, "open": 8, "close": 18, "step": 60, "phone": "+44 7700 900461", "submit": "Request visit", "doneText": "We'll call you back, usually within the hour, to confirm the visit.", "svcLabel": "Job"};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>typeof n==='number'?'£'+(Number.isInteger(n)?n:n.toFixed(2)):n;
+const use=n=>window.rt&&window.rt.use?window.rt.use(n):Promise.resolve(null);
+const dbP=use('db');
+
+/* price list */
+const tabs=$('#tabs'),list=$('#list'),cats=Object.keys(D.list);
+tabs.innerHTML=cats.map((c,i)=>`<button class="tab" role="tab" type="button" data-i="${i}" aria-selected="false">${esc(c)}</button>`).join('');
+const show=i=>{const c=cats[i];list.innerHTML=D.list[c].map(x=>`<div class="it"><div class="nm"><b>${esc(x[0])}</b>${x[1]?`<small>${esc(x[1])}</small>`:''}</div><span class="pr">${esc(fmt(x[2]))}</span>${D.pick?`<button class="pick" type="button" title="Choose" aria-label="${esc(x[0])} — choose" data-v="${esc(x[0])}">+</button>`:''}</div>`).join('');tabs.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.i==i))};
+tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)show(+b.dataset.i)});
+show(0);
+
+/* form */
+const f=$('#f'),svc=$('#f_svc'),date=$('#f_date'),time=$('#f_time'),err=$('#err'),sb=$('#sb'),done=$('#done');
+svc.innerHTML=D.choices.map(g=>Array.isArray(g)?`<optgroup label="${esc(g[0])}">${g[1].map(o=>`<option>${esc(o)}</option>`).join('')}</optgroup>`:`<option>${esc(g)}</option>`).join('');
+list.addEventListener('click',e=>{const b=e.target.closest('.pick');if(!b)return;const o=[...svc.options].find(o=>o.value===b.dataset.v);if(o)svc.value=o.value;location.hash='book';$('#f_name').focus({preventScroll:true})});
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+date.min=today();if(!date.value)date.value=today();
+const slots=()=>{const out=[];for(let m=D.open*60;m<=D.close*60-D.step;m+=D.step)out.push(pad(Math.floor(m/60))+':'+pad(m%60));return out};
+const fillTimes=()=>{const keep=time.value,now=new Date(),isToday=date.value===today();const cur=now.getHours()*60+now.getMinutes()+30;
+ const s=slots().filter(t=>{if(!isToday)return true;const[h,m]=t.split(':');return h*60+ +m>=cur});
+ time.innerHTML=s.length?s.map(t=>`<option>${t}</option>`).join(''):'<option value="">No times left today, please pick another date</option>';
+ if(s.includes(keep))time.value=keep};
+date.addEventListener('change',fillTimes);fillTimes();
+const ph=$('#f_phone');
+const digits=v=>{let d=v.replace(/\D/g,'');if(d.startsWith('44'))d=d.slice(2);if(d.startsWith('0'))d=d.slice(1);return d.slice(0,10)};
+const fmtPh=d=>'+44'+(d?' '+d.slice(0,4):'')+(d.length>4?' '+d.slice(4,10):'');
+ph.addEventListener('focus',()=>{if(!ph.value)ph.value='+44 '});
+ph.addEventListener('input',()=>{const d=digits(ph.value);ph.value=fmtPh(d)});
+const fail=msg=>{err.textContent=msg};
+f.addEventListener('submit',async e=>{
+ e.preventDefault();err.textContent='';
+ const name=$('#f_name').value.trim(),d=digits(ph.value);
+ if(name.length<2)return fail('Please enter your name.');
+ if(d.length!==10)return fail('Please enter a full UK mobile number, e.g. 07700 900123.');
+ if(!date.value||date.value<today())return fail('Please choose a date.');
+ if(!time.value)return fail('Please choose a time.');
+ const extra={};f.querySelectorAll('[data-x]').forEach(el=>extra[el.dataset.x]=el.value);
+ const rec={name:name.slice(0,80),phone:'+44'+d,service:svc.value,date:date.value,time:time.value,extra,note:$('#f_note').value.trim().slice(0,600),created:Date.now(),status:'new'};
+ sb.disabled=true;sb.textContent='Sending…';
+ try{
+  if(window.rt){
+  const db=await Promise.race([dbP,new Promise(r=>setTimeout(()=>r(null),9000))]);
+  if(!db)throw new Error('nodb');
+  const u=await use('user');const uid=u?await u.id():null;if(!uid)throw new Error('nouser');
+  rec.id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  const ref=db.doc('bookings/'+uid);const snap=await ref.get();
+  const items=(snap.exists&&Array.isArray(snap.data().items)?snap.data().items:[]).slice(-49);
+  await ref.set({items:items.concat([rec]),updated:Date.now()});
+  }else{await new Promise(r=>setTimeout(r,700))}
+  const dd=new Date(rec.date+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',weekday:'long'});
+  done.innerHTML=`<div class="ok">✓</div><h3>Thanks, ${esc(name)}! Your request is in.</h3><p>${esc(D.doneText)}</p><dl><dt>${esc(D.svcLabel)}</dt><dd>${esc(rec.service)}</dd><dt>Date</dt><dd>${esc(dd)}</dd><dt>Time</dt><dd>${esc(rec.time)}</dd><dt>Phone</dt><dd>${esc(fmtPh(d))}</dd></dl><button class="btn" type="button" id="again">Book another</button>`;
+  f.style.display='none';done.classList.add('on');
+  f.reset();date.value=today();fillTimes();
+  $('#again').addEventListener('click',()=>{done.classList.remove('on');f.style.display=''});
+ }catch(x){
+  fail(`Sorry, we couldn't send that online just now. Please call us on ${D.phone}`);
+ }finally{sb.disabled=false;sb.textContent=D.submit}
+});
+
+/* owner panel */
+const adm=$('#adm'),ab=$('#ab');let started=false,rows=[],docs={},flt='all',q='',owner=false;
+const ST={new:['New','p-yangi'],ok:['Confirmed','p-tasdiq'],off:['Cancelled','p-bekor']};
+const lock=(ic,t,p)=>{ab.innerHTML=`<div class="lock"><div class="ic">${ic}</div><h2>${t}</h2><p>${p}</p></div>`};
+const when=t=>{const d=new Date(t);return d.toLocaleDateString('en-GB')+' '+pad(d.getHours())+':'+pad(d.getMinutes())};
+const draw=()=>{
+ const td=today(),n=s=>rows.filter(r=>r.status===s).length;
+ let v=rows.filter(r=>flt==='all'||r.status===flt);
+ if(q){const k=q.toLowerCase();v=v.filter(r=>(r.name+' '+r.phone+' '+r.service).toLowerCase().includes(k))}
+ const box=$('#cards');
+ $('#kpi').innerHTML=[[rows.length,'All requests'],[n('new'),'Awaiting reply'],[rows.filter(r=>r.date===td).length,'For today'],[n('ok'),'Confirmed']].map(k=>`<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
+ box.innerHTML=v.length?v.map(r=>{const s=ST[r.status]||ST.new;const ex=Object.entries(r.extra||{}).filter(e=>e[1]).map(e=>esc(e[0])+': '+esc(e[1])).join(' · ');
+  return `<article class="card" data-id="${esc(r.key)}"><div><h4>${esc(r.name)} <span class="pill ${s[1]}">${s[0]}</span></h4><div class="meta">${esc(r.service)} · <b>${esc(r.date)} ${esc(r.time)}</b>${ex?' · '+ex:''}</div>${r.note?`<div class="meta">“${esc(r.note)}”</div>`:''}<div class="meta">Sent: ${esc(when(r.created))}</div></div><a class="ph" href="tel:${esc(r.phone)}">${esc(fmtPh(digits(r.phone||'')))}</a><div class="acts">${Object.entries(ST).map(([k,x])=>`<button type="button" data-s="${k}" aria-pressed="${r.status===k}">${x[0]}</button>`).join('')}<button type="button" data-del="1">Delete</button></div></article>`}).join(''):`<div class="empty">${rows.length?'No requests match this filter.':'No requests yet. The first booking from the site will show up here.'}</div>`};
+const startAdmin=async()=>{
+ if(started)return;started=true;
+ const[u,db]=await Promise.all([use('user'),dbP]);
+ try{owner=u?!!(await u.isOwner()):false}catch(x){owner=false}
+ if(!db||!owner){started=false;return lock('🔒','Owner only','Only the owner of this site can see the bookings. Customer details stay private.')}
+ ab.innerHTML=`<div class="kpi" id="kpi"></div><div class="tools"><input id="aq" type="search" placeholder="Search name, phone or service"><select id="af"><option value="all">All</option><option value="new">New</option><option value="ok">Confirmed</option><option value="off">Cancelled</option></select></div><div class="cards" id="cards"><div class="empty">Loading…</div></div>`;
+ $('#aq').addEventListener('input',e=>{q=e.target.value.trim();draw()});
+ $('#af').addEventListener('change',e=>{flt=e.target.value;draw()});
+ const col=db.collection('bookings');
+ $('#cards').addEventListener('click',async e=>{const c=e.target.closest('.card');if(!c)return;const id=c.dataset.id,b=e.target.closest('button');if(!b)return;
+  const r=rows.find(x=>x.key===id);if(!r)return;
+  const save=fn=>{const d=docs[r.doc]||[];return col.doc(r.doc).update({items:fn(d),updated:Date.now()})};
+  try{if(b.dataset.s)await save(d=>d.map(x=>x.id===r.id?Object.assign({},x,{status:b.dataset.s}):x));else if(b.dataset.del&&c.dataset.sure){await save(d=>d.filter(x=>x.id!==r.id))}else if(b.dataset.del){c.dataset.sure=1;b.textContent='Really delete?'}}catch(x){b.textContent='Error, try again'}});
+ const tm=setTimeout(()=>{const c=$('#cards');if(c&&!rows.length)c.innerHTML='<div class="empty">Nothing has loaded yet. Check your connection.</div>'},10000);
+ col.limit(1000).onSnapshot(s=>{if(!s.metadata.fromCache)clearTimeout(tm);docs={};rows=[];s.docs.forEach(d=>{const it=Array.isArray(d.data().items)?d.data().items:[];docs[d.id]=it;it.forEach(x=>rows.push(Object.assign({},x,{doc:d.id,key:d.id+'/'+x.id})))});rows.sort((a,b)=>(b.created||0)-(a.created||0));draw()},x=>{clearTimeout(tm);$('#cards').innerHTML='<div class="empty">Could not load the list. Try again later.</div>'});
+};
+const route=()=>{if(location.hash==='#admin'){adm.classList.add('on');document.body.style.overflow='hidden';startAdmin()}else if(adm.classList.contains('on')){adm.classList.remove('on');document.body.style.overflow=''}};
+addEventListener('hashchange',route);route();
+$('#ax').addEventListener('click',()=>{location.hash='book';adm.classList.remove('on');document.body.style.overflow=''});
+$('#cp').addEventListener('click',async e=>{const t=['Name\tPhone\tService\tDate\tTime\tStatus\tNotes'].concat(rows.map(r=>[r.name,r.phone,r.service,r.date,r.time,(ST[r.status]||ST.new)[0],r.note||''].join('\t'))).join('\n');
+ try{await navigator.clipboard.writeText(t);e.target.textContent='Copied, paste into Excel'}catch(x){e.target.textContent='Could not copy'}setTimeout(()=>e.target.textContent='Copy list',2500)});
+/* scroll film: hero dissolves into the reel, reel frames blend into each other */
+(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const hero=document.querySelector('.hero'),hi=hero.querySelector('img'),hw=hero.querySelector('.w');
+ const reel=document.querySelector('.reel'),figs=[...reel.querySelectorAll('figure')],caps=[...reel.querySelectorAll('.cap')],bars=[...reel.querySelectorAll('.rail b')],n=figs.length;
+ const cl=(v,a,b)=>Math.max(a,Math.min(b,v));let tick=false;
+ const frame=()=>{tick=false;const vh=innerHeight;
+  const hr=hero.getBoundingClientRect(),t=cl(-hr.top/hr.height,0,1);
+  hi.style.transform=`scale(${1+t*.18})`;hw.style.transform=`translateY(${-t*70}px)`;hw.style.opacity=cl(1-t*1.6,0,1);hero.style.setProperty('--dim',(t*.75).toFixed(3));
+  const r=reel.getBoundingClientRect(),p=cl(-r.top/(r.height-vh),0,1),f=p*(n-1);
+  figs.forEach((el,i)=>{const d=f-i;el.style.opacity=i===0?1:cl((d+1)*1.25-.125,0,1);el.style.transform=`scale(${1.16-cl((d+1)/2.2,0,1)*.16})`});
+  caps.forEach((el,i)=>{const d=f-i;el.style.opacity=(i===n-1&&d>0)?1:cl(1-Math.abs(d)*2.2,0,1);el.style.transform=`translateY(${-d*60}px)`});
+  bars.forEach((b,i)=>b.style.transform=`scaleY(${cl(f-i+1,0,1)})`);
+ };
+ addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(frame)}},{passive:true});addEventListener('resize',frame);frame();
+})();
+}
+</script>
+</body>
+</html>
