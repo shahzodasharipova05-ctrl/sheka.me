@@ -320,7 +320,7 @@ f.addEventListener('submit',async e=>{
   const ref=db.doc('bookings/'+uid);const snap=await ref.get();
   const items=(snap.exists&&Array.isArray(snap.data().items)?snap.data().items:[]).slice(-49);
   await ref.set({items:items.concat([rec]),updated:Date.now()});
-  }else{await fetch('https://script.google.com/macros/s/AKfycbyaTak-aoR8hWdZSWCZ_18BgRALDPfT9EqsQ9BoUS1OowSxZjnD6_ZZQujA4psg0EUe/exec',{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({kod:'demo-kingsleys-barbers'},rec))})}
+  }else{await fetch('https://script.google.com/macros/s/AKfycbxkZvbYOeqY_HxzapBTbC2xCarBsAQHi3nvkdUZ4YB3nhZ82l6hyiFaFZjS_SfIUpF7/exec',{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({kod:'demo-kingsleys-barbers'},rec))})}
   const dd=new Date(rec.date+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',weekday:'long'});
   done.innerHTML=`<div class="ok">✓</div><h3>Thanks, ${esc(name)}! Your request is in.</h3><p>${esc(D.doneText)}</p><dl><dt>${esc(D.svcLabel)}</dt><dd>${esc(rec.service)}</dd><dt>Date</dt><dd>${esc(dd)}</dd><dt>Time</dt><dd>${esc(rec.time)}</dd><dt>Phone</dt><dd>${esc(fmtPh(d))}</dd></dl><button class="btn" type="button" id="again">Book another</button>`;
   f.style.display='none';done.classList.add('on');
