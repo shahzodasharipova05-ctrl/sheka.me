@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Adolat Stilist — kelin va kechki obrazlar, soch, qosh va kiprik</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf8,#170b0f);--ink:light-dark(#2a1016,#f8e9ec);--soft:light-dark(#f9ecee,#24121a);
+--mute:light-dark(#7a5a61,#cfaeb6);--line:light-dark(#ecd6da,#3a2129);
+--main:#7b1e3a;--main2:#3d0d1c;--acc:#e8b4bf;--accink:#3d0d1c;--onmain:#fff;
+--hf:'Cormorant Garamond',Georgia,serif;--bf:Manrope,system-ui,sans-serif;--r:40px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--bf);overflow-x:clip}
+h1,h2,h3{font-family:var(--hf);line-height:1.06;margin:0 0 .4em;font-weight:700;letter-spacing:-.01em}
+h1{font-size:clamp(38px,6.2vw,68px)}h2{font-size:clamp(30px,4.2vw,48px)}h3{font-size:20px;line-height:1.2}
+p{margin:0 0 1em}a{color:inherit}
+img{display:block;max-width:100%}
+.w{max-width:1240px;margin:auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 26px;border-radius:var(--r);background:var(--acc);color:var(--accink);font:700 16px var(--bf);text-decoration:none;border:0;cursor:pointer;transition:transform .15s,filter .15s}
+.btn:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.7)}
+.btn:disabled{opacity:.6;cursor:wait;transform:none}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.top{background:var(--main2);color:rgba(255,255,255,.86);font-size:14px}
+.top .w{display:flex;gap:22px;flex-wrap:wrap;min-height:38px;align-items:center}
+.top a{text-decoration:none;margin-left:auto;font-weight:700;color:#fff}
+@media(max-width:700px){.top .hide{display:none}}
+nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .w{display:flex;align-items:center;gap:26px;height:70px}
+.logo{font-family:var(--hf);font-weight:700;font-size:26px;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px;color:var(--main)}
+.logo i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--main);color:#fff;font-style:normal;font-size:18px}
+nav .lk{text-decoration:none;font-weight:600;color:var(--mute)}
+nav .lk:hover{color:var(--ink)}
+@media(max-width:900px){nav .lk{display:none}}
+.logo{white-space:nowrap}
+@media(max-width:600px){nav .btn{min-height:44px;padding:0 16px;font-size:14px}.logo{font-size:22px}.logo i{width:32px;height:32px;font-size:15px}}
+.hero{position:relative;color:#fff;min-height:min(86vh,760px);display:flex;align-items:flex-end;background:#111}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% center}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.45) 45%,rgba(0,0,0,.05) 100%),linear-gradient(0deg,rgba(0,0,0,.55),transparent 45%);z-index:1}
+.hero .w{position:relative;z-index:2;width:100%;padding-block:90px 46px}
+.hero h1{max-width:13em}
+.hero .lead{font-size:clamp(17px,1.6vw,20px);max-width:32em;color:rgba(255,255,255,.9)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 44px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:1px;background:rgba(255,255,255,.22);border-radius:var(--r);overflow:hidden;max-width:880px;backdrop-filter:blur(8px)}
+.facts div{background:rgba(0,0,0,.38);padding:16px 18px}
+.facts b{display:block;font-family:var(--hf);font-size:21px}
+.facts span{font-size:14px;color:rgba(255,255,255,.8)}
+@media(max-width:600px){.facts{grid-template-columns:repeat(3,minmax(0,1fr))}.facts div{padding:12px 10px}.facts b{font-size:16px}.facts span{font-size:12.5px;line-height:1.3;display:block}.hero .w{padding-block:70px 28px}.cta{margin:20px 0 28px}}
+section{padding:96px 0}
+.kick{color:var(--main);font-weight:700;margin-bottom:10px;display:block}
+.split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;align-items:center}
+.split img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:calc(var(--r)*1.6)}
+@media(max-width:860px){.split{grid-template-columns:1fr;gap:30px}}
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 28px;margin-top:26px}
+.feat b{display:block;font-size:17px;margin-bottom:2px}
+.feat p{color:var(--mute);font-size:15px;margin:0}
+@media(max-width:520px){.feat{grid-template-columns:1fr}}
+.soft{background:var(--soft)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:28px}
+.head p{color:var(--mute);max-width:34em;margin:0}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:18px;scrollbar-width:thin}
+.tab{flex:none;min-height:44px;padding:0 18px;border-radius:40px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px var(--bf);cursor:pointer}
+.tab[aria-selected=true]{background:var(--main);border-color:var(--main);color:#fff}
+.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:0 48px}
+.it{display:flex;gap:14px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line)}
+.it .nm{flex:1}
+.it .nm b{font-weight:700;font-size:17px}
+.it small{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+.it .pr{font-weight:800;color:var(--main);white-space:nowrap;font-size:17px}
+.it .pick{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--main);font-size:20px;cursor:pointer;line-height:1}
+.it .pick:hover{background:var(--main);color:#fff}
+.band{position:relative;color:#fff;background:#111;overflow:hidden}
+.band>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.band:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.05),rgba(0,0,0,.72) 60%);z-index:1}
+.band .w{position:relative;z-index:2;display:flex;justify-content:flex-end;padding-block:120px}
+.band .box{max-width:520px}
+.band p{color:rgba(255,255,255,.88);font-size:18px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px}
+.st{background:var(--bg);border-radius:var(--r);padding:26px;border:1px solid var(--line)}
+.st em{font-style:normal;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--main);color:#fff;font-weight:800;margin-bottom:16px}
+.st p{color:var(--mute);margin:0;font-size:15px}
+.faq{max-width:860px}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;font-weight:700;font-size:18px;padding:16px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--main);font-size:24px;line-height:1}
+details[open] summary:after{content:"–"}
+details p{color:var(--mute);margin:0 0 18px}
+.book{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:start}
+@media(max-width:900px){.book{grid-template-columns:1fr}}
+.info{display:grid;gap:18px;margin-top:24px}
+.info>div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center}
+.info i{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--soft);color:var(--main);font-style:normal}
+.info i svg{width:22px;height:22px}
+.info b{display:block}.info span{color:var(--mute);font-size:15px}
+form{background:var(--soft);border-radius:calc(var(--r)*1.4);padding:30px;display:grid;gap:16px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:520px){.row{grid-template-columns:1fr}form{padding:22px}}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,select,textarea{font:16px var(--bf);padding:13px 15px;border-radius:calc(var(--r)*.7);border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:50px;width:100%}
+textarea{min-height:90px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--main);outline:2px solid color-mix(in srgb,var(--main) 30%,transparent);outline-offset:0}
+.err{color:#c62828;font-size:14px;font-weight:600;min-height:0}
+.small{font-size:13px;color:var(--mute);margin:0}
+.done{background:var(--soft);border-radius:calc(var(--r)*1.4);padding:34px;display:none}
+.done.on{display:block}
+.done .ok{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#1f9d55;color:#fff;font-size:30px;margin-bottom:16px}
+.done dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:18px 0 22px}
+.done dt{color:var(--mute)}.done dd{margin:0;font-weight:700}
+footer{background:var(--main2);color:rgba(255,255,255,.78);padding:60px 0 30px;font-size:15px}
+footer .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:30px}
+footer b{color:#fff;display:block;margin-bottom:8px}
+footer .logo{color:#fff;margin:0 0 10px}
+footer .logo i{background:#fff;color:var(--main2)}
+footer a{text-decoration:none}
+.legal{border-top:1px solid rgba(255,255,255,.15);margin-top:40px;padding-top:20px;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;font-size:13px}
+.legal a{opacity:.7}
+.fab{position:fixed;right:16px;bottom:16px;z-index:30;display:none;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+@media(max-width:700px){.fab{display:inline-flex}}
+/* owner panel */
+#adm{position:fixed;inset:0;z-index:50;background:var(--bg);overflow:auto;display:none}
+#adm.on{display:block}
+#adm header{position:sticky;top:0;background:var(--main2);color:#fff;z-index:2}
+#adm header .w{display:flex;align-items:center;gap:14px;min-height:64px;flex-wrap:wrap}
+#adm header b{font-size:18px;margin-right:auto}
+#adm header button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid rgba(255,255,255,.4);background:none;color:#fff;font:600 15px var(--bf);cursor:pointer}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px;margin:24px 0}
+.kpi div{background:var(--soft);border-radius:14px;padding:16px 18px}
+.kpi b{display:block;font-size:30px;font-family:var(--hf);color:var(--main)}
+.kpi span{color:var(--mute);font-size:14px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.tools input{max-width:320px;flex:1 1 220px}
+.cards{display:grid;gap:12px;padding-bottom:60px}
+.card{border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 20px}
+.card h4{margin:0;font-size:18px}
+.card .meta{color:var(--mute);font-size:14px}
+.card .ph{font-weight:800;font-size:17px;text-decoration:none;color:var(--main)}
+.card .acts{display:flex;gap:8px;flex-wrap:wrap;grid-column:1/-1}
+.card .acts button{min-height:40px;padding:0 14px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px var(--bf);cursor:pointer}
+.card .acts button[aria-pressed=true]{background:var(--main);border-color:var(--main);color:#fff}
+.pill{display:inline-block;padding:2px 10px;border-radius:20px;font-size:13px;font-weight:700}
+.p-yangi{background:#fff3cd;color:#7a5600}.p-tasdiq{background:#d7f5e1;color:#14622f}.p-bekor{background:#f1f1f1;color:#666}
+.lock{max-width:520px;margin:12vh auto;text-align:center;padding:0 20px}
+.lock .ic{font-size:44px}
+.empty{padding:50px 20px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:14px}
+@media(max-width:600px){.card{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="top"><div class="w"><span class="hide">Toshkent</span><span>Har kuni 08:00 – 20:00</span><a href="tel:+998915008478">+998 91 500 84 78</a></div></div>
+<nav><div class="w">
+ <a class="logo" href="#"><i>A</i>Adolat Stilist</a>
+ <a class="lk" href="#haqida">Adolat haqida</a><a class="lk" href="#xizmat">Narxlar</a><a class="lk" href="#qanday">Qanday ishlaymiz</a><a class="lk" href="#savollar">Savollar</a>
+ <a class="btn" href="#bron">Vaqt band qilish</a>
+</div></nav>
+
+<header class="hero">
+ <img src="hero.jpg" alt="Stilist ish joyi: yoritilgan oynalar, gullar va bordo kreslolar" fetchpriority="high">
+ <div class="w">
+  <h1>Kelin va kechki obrazlar, soch, qosh va kiprik</h1>
+  <p class="lead">Stilist-vizajist Adolat. To'yingiz, bazmingiz yoki oddiy kuningiz uchun obraz yaratadi. Narxlarni ko'ring va vaqtni shu yerning o'zida band qiling.</p>
+  <div class="cta"><a class="btn" href="#bron">Vaqt band qilish</a><a class="btn ghost" href="#xizmat">Narxlarni ko'rish</a></div>
+  <div class="facts"><div><b>Kelin obrazi</b><span>makiyaj va turmak birga</span></div><div><b>Sinov obraz</b><span>to'ydan oldin</span></div><div><b>Uyga chiqish</b><span>kelishilgan holda</span></div></div>
+ </div>
+</header>
+
+<section id="haqida"><div class="w split">
+ <img src="soch.jpg" alt="Stilist mijozning uzun sochini fen va dumaloq cho'tka bilan ukladka qilmoqda" loading="lazy">
+ <div>
+  <span class="kick">Adolat haqida</span>
+  <h2>Har bir obraz sizning yuzingizga moslab</h2>
+  <p>Adolat kelin va kechki obrazlar, soch turmagi va ukladka, qosh va kiprik laminatsiyasi bilan shug'ullanadi. Bir vaqtda faqat bitta mijoz bilan ishlaydi: shoshilmasdan, oldindan maslahatlashib.</p>
+  <div class="feat"><div><b>Oldindan maslahat</b><p>Obrazni rasm va istaklaringiz asosida birga tanlaymiz</p></div><div><b>Aniq narx</b><p>Narx oldindan aytiladi, keyin qo'shimcha yo'q</p></div><div><b>Chidamli makiyaj</b><p>To'y kuni oxirigacha saqlanadigan professional kosmetika</p></div><div><b>Sinov obraz</b><p>Katta kundan oldin natijani ko'rib olasiz</p></div></div>
+ </div>
+</div></section>
+
+<section class="soft" id="xizmat"><div class="w">
+ <div class="head"><div><span class="kick">Narxlar</span><h2>Xizmatlar va narxlar</h2></div><p>Narxlar taxminiy. Aniq narx soch uzunligi va obrazga qarab oldindan aytiladi.</p></div>
+ <div class="tabs" role="tablist" id="tabs"></div>
+ <div class="list" id="list" role="tabpanel"></div>
+</div></section>
+
+<section class="band"><img src="studiya.jpg" alt="Shinam ish joyi: bordo baxmal kreslolar va oltin hoshiyali oynalar" loading="lazy"><div class="w"><div class="box">
+ <h2>Kelin obrazi, to'yning oxirigacha</h2><p>Sinov obrazda makiyaj va turmakni birga tanlaymiz. To'y kuni kerak bo'lsa, uyingizga o'zim boraman.</p><a class="btn" href="#bron">Vaqt band qilish</a>
+</div></div></section>
+
+<section id="qanday"><div class="w">
+ <div class="head"><div><span class="kick">Qanday ishlaymiz</span><h2>Yozilishdan obrazgacha 4 qadam</h2></div></div>
+ <div class="steps"><div class="st"><em>1</em><h3>Vaqtni tanlaysiz</h3><p>Xizmat, kun va soatni shu yerda tanlab yuborasiz</p></div><div class="st"><em>2</em><h3>Qo'ng'iroq qilaman</h3><p>Vaqtni tasdiqlayman va obraz haqida gaplashamiz</p></div><div class="st"><em>3</em><h3>Rasm yuborasiz</h3><p>Yoqqan obraz rasmlarini Telegram yoki Instagram'ga tashlaysiz</p></div><div class="st"><em>4</em><h3>Tayyor obraz</h3><p>Belgilangan vaqtda kelasiz yoki o'zim boraman</p></div></div>
+</div></section>
+
+<section class="soft" id="savollar"><div class="w">
+ <div class="head"><div><span class="kick">Savol-javob</span><h2>Ko'p beriladigan savollar</h2></div></div>
+ <div class="faq"><details><summary>Kelin obraziga qachon yozilish kerak?</summary><p>To'y mavsumida kamida 1 oy oldin. Kun band bo'lsa, saytda o'sha vaqt ko'rinmaydi.</p></details><details><summary>Sinov obraz shartmi?</summary><p>Shart emas, lekin tavsiya qilaman: to'y kuni hammasi aniq va xotirjam o'tadi.</p></details><details><summary>Uyga kelasizmi?</summary><p>Ha, Toshkent ichida kelin obrazi uchun uyga boraman. Narxi narxlar ro'yxatida.</p></details><details><summary>Laminatsiya qancha turadi?</summary><p>Qosh laminatsiyasi odatda 4–6 hafta, kiprik laminatsiyasi 6–8 hafta saqlanadi.</p></details><details><summary>Yozilishni ko'chirsam bo'ladimi?</summary><p>Ha, kamida bir kun oldin qo'ng'iroq qilsangiz, boshqa vaqtga ko'chiramiz.</p></details></div>
+</div></section>
+
+<section id="bron"><div class="w book">
+ <div>
+  <span class="kick">Onlayn yozilish</span>
+  <h2>Qulay kun va vaqtni tanlang</h2>
+  <p>So'rov yuborganingizdan so'ng Adolat qo'ng'iroq qilib vaqtni tasdiqlaydi.</p>
+  <div class="info">
+   <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></i><div><b>Manzil</b><span>Toshkent shahri (aniq manzil yozilganingizdan so'ng yuboriladi)</span></div></div>
+   <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i><div><b>Ish vaqti</b><span>Har kuni: 08:00 – 20:00. To'y kunlari erta tongdan ham.</span></div></div>
+   <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></i><div><b>Telefon</b><span><a href="tel:+998915008478">+998 91 500 84 78</a></span></div></div>
+  </div>
+ </div>
+ <div>
+  <form id="f" novalidate>
+   <div class="row">
+    <label>Ismingiz<input id="f_name" name="name" autocomplete="name" required placeholder="Masalan, Dilnoza"></label>
+    <label>Telefon raqam<input id="f_phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+998 __ ___ __ __"></label>
+   </div>
+   <label>Xizmat<select id="f_svc" name="svc"></select></label>
+   <div class="row">
+    <label>Sana<input id="f_date" name="date" type="date" required></label>
+    <label>Vaqt<select id="f_time" name="time"></select></label>
+   </div>
+   
+   <label>Izoh (ixtiyoriy)<textarea id="f_note" name="note" placeholder="Masalan: to'y sanasi, soch uzunligi yoki yoqqan obraz"></textarea></label>
+   <div class="err" id="err" role="alert"></div>
+   <button class="btn" id="sb" type="submit">Yozilish</button>
+   <p class="small">Tugmani bosib, ma'lumotlaringiz faqat Adolat Stilist ma'muriyatiga yetkazilishiga rozilik bildirasiz.</p>
+  </form>
+  <div class="done" id="done" role="status" aria-live="polite"></div>
+ </div>
+</div></section>
+
+<footer><div class="w">
+ <div class="g">
+  <div><a class="logo" href="#"><i>A</i>Adolat Stilist</a><p>Stilist-vizajist: kelin va kechki obrazlar, soch, qosh va kiprik.</p></div>
+  <div><b>Bo'limlar</b><a href="#haqida">Adolat haqida</a><br><a href="#xizmat">Narxlar</a><br><a href="#qanday">Qanday ishlaymiz</a><br><a href="#savollar">Savollar</a></div>
+  <div><b>Aloqa</b>Toshkent shahri (aniq manzil yozilganingizdan so'ng yuboriladi)<br><a href="tel:+998915008478">+998 91 500 84 78</a><br>Har kuni 08:00 – 20:00</div>
+  <div><b>Ijtimoiy tarmoqlar</b>Instagram: @adolat_stilist_<br>Telegram: —</div>
+ </div>
+ <div class="legal"><span>© 2026 Adolat Stilist</span></div>
+</div></footer>
+<a class="btn fab" href="#bron">Vaqt band qilish</a>
+
+<div id="adm" aria-label="Bronlar paneli">
+ <header><div class="w"><b>Adolat Stilist — Yozilishlar</b><button type="button" id="cp">Ro'yxatni nusxalash</button><button type="button" id="ax">Saytga qaytish</button></div></header>
+ <div class="w" id="ab"><div class="lock"><div class="ic">⏳</div><p>Yuklanmoqda…</p></div></div>
+</div>
+
+<script>
+{
+const D={"list": {"Kelin obrazi": [["Kelin obrazi", "Makiyaj + turmak + ro'mol yoki fata", 1200000], ["Sinov obraz", "To'ydan oldin, makiyaj va turmak", 500000], ["Nikoh / fotisessiya obrazi", "Makiyaj va turmak", 700000], ["Uyga chiqish", "Shahar ichida, kelin obraziga qo'shimcha", 200000]], "Kechki obraz": [["Kechki makiyaj", "Kiprik bilan · 60 daqiqa", 300000], ["Kechki turmak", "Bazm va tadbirlar uchun · 60 daqiqa", 300000], ["Makiyaj + turmak", "To'liq kechki obraz · 2 soat", 550000], ["Kelinning onasi / dugonasi", "Makiyaj va turmak", 450000]], "Soch": [["Soch kesish + ukladka", "Yuvish bilan · 60 daqiqa", 150000], ["Ukladka", "Fen, dazmol yoki jingalak · 45 daqiqa", 120000], ["Uchlarini tekislash", "30 daqiqa", 80000]], "Qosh va kiprik": [["Qosh laminatsiyasi", "Bo'yash va shakl bilan · 60 daqiqa", 150000], ["Kiprik laminatsiyasi", "Botoks bilan · 60 daqiqa", 180000], ["Qosh + kiprik laminatsiyasi", "Birga · 2 soat", 300000], ["Qosh korreksiyasi + bo'yash", "40 daqiqa", 80000]]}, "choices": [["Kelin obrazi", ["Kelin obrazi", "Sinov obraz", "Nikoh / fotisessiya obrazi", "Uyga chiqish"]], ["Kechki obraz", ["Kechki makiyaj", "Kechki turmak", "Makiyaj + turmak", "Kelinning onasi / dugonasi"]], ["Soch", ["Soch kesish + ukladka", "Ukladka", "Uchlarini tekislash"]], ["Qosh va kiprik", ["Qosh laminatsiyasi", "Kiprik laminatsiyasi", "Qosh + kiprik laminatsiyasi", "Qosh korreksiyasi + bo'yash"]]], "pick": true, "open": 8, "close": 20, "step": 30, "phone": "+998 91 500 84 78", "submit": "Yozilish", "doneText": "Adolat tez orada qo'ng'iroq qilib, vaqtni tasdiqlaydi.", "svcLabel": "Xizmat"};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>typeof n==='number'?n.toLocaleString('ru-RU').replace(/\u00a0/g,' ')+" so'm":n;
+const use=n=>window.rt&&window.rt.use?window.rt.use(n):Promise.resolve(null);
+const dbP=use('db');
+
+/* price list */
+const tabs=$('#tabs'),list=$('#list'),cats=Object.keys(D.list);
+tabs.innerHTML=cats.map((c,i)=>`<button class="tab" role="tab" type="button" data-i="${i}" aria-selected="false">${esc(c)}</button>`).join('');
+const show=i=>{const c=cats[i];list.innerHTML=D.list[c].map(x=>`<div class="it"><div class="nm"><b>${esc(x[0])}</b>${x[1]?`<small>${esc(x[1])}</small>`:''}</div><span class="pr">${esc(fmt(x[2]))}</span>${D.pick?`<button class="pick" type="button" title="Tanlash" aria-label="${esc(x[0])} — tanlash" data-v="${esc(x[0])}">+</button>`:''}</div>`).join('');tabs.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.i==i))};
+tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)show(+b.dataset.i)});
+show(0);
+
+/* form */
+const f=$('#f'),svc=$('#f_svc'),date=$('#f_date'),time=$('#f_time'),err=$('#err'),sb=$('#sb'),done=$('#done');
+svc.innerHTML=D.choices.map(g=>Array.isArray(g)?`<optgroup label="${esc(g[0])}">${g[1].map(o=>`<option>${esc(o)}</option>`).join('')}</optgroup>`:`<option>${esc(g)}</option>`).join('');
+list.addEventListener('click',e=>{const b=e.target.closest('.pick');if(!b)return;const o=[...svc.options].find(o=>o.value===b.dataset.v);if(o)svc.value=o.value;location.hash='bron';$('#f_name').focus({preventScroll:true})});
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+date.min=today();if(!date.value)date.value=today();
+const slots=()=>{const out=[];for(let m=D.open*60;m<=D.close*60-D.step;m+=D.step)out.push(pad(Math.floor(m/60))+':'+pad(m%60));return out};
+const fillTimes=()=>{const keep=time.value,now=new Date(),isToday=date.value===today();const cur=now.getHours()*60+now.getMinutes()+30;
+ const s=slots().filter(t=>!((window.BAND||{})[date.value]||[]).includes(t)).filter(t=>{if(!isToday)return true;const[h,m]=t.split(':');return h*60+ +m>=cur});
+ time.innerHTML=s.length?s.map(t=>`<option>${t}</option>`).join(''):'<option value="">Bugun bo\'sh vaqt qolmadi — boshqa sanani tanlang</option>';
+ if(s.includes(keep))time.value=keep};
+date.addEventListener('change',fillTimes);fillTimes();
+window.BAND={};const loadBand=async()=>{const d=date.value;if(!d)return;try{const r=await fetch('https://script.google.com/macros/s/AKfycbxkZvbYOeqY_HxzapBTbC2xCarBsAQHi3nvkdUZ4YB3nhZ82l6hyiFaFZjS_SfIUpF7/exec'+'?kod=adolat-stilist&sana='+encodeURIComponent(d));const j=await r.json();window.BAND[d]=j.band||[];fillTimes()}catch(_){}};date.addEventListener('change',loadBand);loadBand();
+const ph=$('#f_phone');
+const digits=v=>{let d=v.replace(/\D/g,'');if(d.startsWith('998'))d=d.slice(3);return d.slice(0,9)};
+const fmtPh=d=>'+998'+(d?' '+d.slice(0,2):'')+(d.length>2?' '+d.slice(2,5):'')+(d.length>5?' '+d.slice(5,7):'')+(d.length>7?' '+d.slice(7,9):'');
+ph.addEventListener('focus',()=>{if(!ph.value)ph.value='+998 '});
+ph.addEventListener('input',()=>{const d=digits(ph.value);ph.value=fmtPh(d)});
+const fail=msg=>{err.textContent=msg};
+f.addEventListener('submit',async e=>{
+ e.preventDefault();err.textContent='';
+ const name=$('#f_name').value.trim(),d=digits(ph.value);
+ if(name.length<2)return fail('Iltimos, ismingizni yozing.');
+ if(d.length!==9)return fail('Telefon raqamni to\'liq kiriting: +998 va 9 ta raqam.');
+ if(!date.value||date.value<today())return fail('Sanani tanlang.');
+ if(!time.value)return fail('Vaqtni tanlang.');
+ const extra={};f.querySelectorAll('[data-x]').forEach(el=>extra[el.dataset.x]=el.value);
+ const rec={name:name.slice(0,80),phone:'+998'+d,service:svc.value,date:date.value,time:time.value,extra,note:$('#f_note').value.trim().slice(0,600),created:Date.now(),status:'yangi'};
+ sb.disabled=true;sb.textContent='Yuborilmoqda…';
+ try{
+  if(window.rt){
+  const db=await Promise.race([dbP,new Promise(r=>setTimeout(()=>r(null),9000))]);
+  if(!db)throw new Error('nodb');
+  const u=await use('user');const uid=u?await u.id():null;if(!uid)throw new Error('nouser');
+  rec.id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  const ref=db.doc('bookings/'+uid);const snap=await ref.get();
+  const items=(snap.exists&&Array.isArray(snap.data().items)?snap.data().items:[]).slice(-49);
+  await ref.set({items:items.concat([rec]),updated:Date.now()});
+  }else{let j=null;try{const r=await fetch('https://script.google.com/macros/s/AKfycbxkZvbYOeqY_HxzapBTbC2xCarBsAQHi3nvkdUZ4YB3nhZ82l6hyiFaFZjS_SfIUpF7/exec',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({kod:'adolat-stilist'},rec))});j=await r.json()}catch(_){}if(j&&j.band){window.BAND[rec.date]=j.bandlar||[];fillTimes();fail('Bu vaqtni hozirgina boshqa odam band qildi. Iltimos, boshqa vaqtni tanlang.');return}}
+  const dd=new Date(rec.date+'T12:00').toLocaleDateString('uz-UZ',{day:'numeric',month:'long',weekday:'long'});
+  done.innerHTML=`<div class="ok">✓</div><h3>Rahmat, ${esc(name)}! So'rovingiz qabul qilindi.</h3><p>${esc(D.doneText)}</p><dl><dt>${esc(D.svcLabel)}</dt><dd>${esc(rec.service)}</dd><dt>Sana</dt><dd>${esc(dd)}</dd><dt>Vaqt</dt><dd>${esc(rec.time)}</dd><dt>Telefon</dt><dd>${esc(fmtPh(d))}</dd></dl><button class="btn" type="button" id="again">Yana yozilish</button>`;
+  f.style.display='none';done.classList.add('on');
+  f.reset();date.value=today();fillTimes();
+  $('#again').addEventListener('click',()=>{done.classList.remove('on');f.style.display=''});
+ }catch(x){
+  fail(`Onlayn so'rov hozir yuborilmadi. Iltimos, qo'ng'iroq qiling: ${D.phone}`);
+ }finally{sb.disabled=false;sb.textContent=D.submit}
+});
+
+/* owner panel */
+const adm=$('#adm'),ab=$('#ab');let started=false,rows=[],docs={},flt='all',q='',owner=false;
+const ST={yangi:['Yangi','p-yangi'],tasdiq:['Tasdiqlandi','p-tasdiq'],bekor:['Bekor qilindi','p-bekor']};
+const lock=(ic,t,p)=>{ab.innerHTML=`<div class="lock"><div class="ic">${ic}</div><h2>${t}</h2><p>${p}</p></div>`};
+const when=t=>{const d=new Date(t);return d.toLocaleDateString('ru-RU')+' '+pad(d.getHours())+':'+pad(d.getMinutes())};
+const draw=()=>{
+ const td=today(),n=s=>rows.filter(r=>r.status===s).length;
+ let v=rows.filter(r=>flt==='all'||r.status===flt);
+ if(q){const k=q.toLowerCase();v=v.filter(r=>(r.name+' '+r.phone+' '+r.service).toLowerCase().includes(k))}
+ const box=$('#cards');
+ $('#kpi').innerHTML=[[rows.length,'Jami so\'rovlar'],[n('yangi'),'Javob kutmoqda'],[rows.filter(r=>r.date===td).length,'Bugunga'],[n('tasdiq'),'Tasdiqlangan']].map(k=>`<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
+ box.innerHTML=v.length?v.map(r=>{const s=ST[r.status]||ST.yangi;const ex=Object.entries(r.extra||{}).filter(e=>e[1]).map(e=>esc(e[0])+': '+esc(e[1])).join(' · ');
+  return `<article class="card" data-id="${esc(r.key)}"><div><h4>${esc(r.name)} <span class="pill ${s[1]}">${s[0]}</span></h4><div class="meta">${esc(r.service)} · <b>${esc(r.date)} ${esc(r.time)}</b>${ex?' · '+ex:''}</div>${r.note?`<div class="meta">“${esc(r.note)}”</div>`:''}<div class="meta">Yuborilgan: ${esc(when(r.created))}</div></div><a class="ph" href="tel:${esc(r.phone)}">${esc(fmtPh(digits(r.phone||'')))}</a><div class="acts">${Object.entries(ST).map(([k,x])=>`<button type="button" data-s="${k}" aria-pressed="${r.status===k}">${x[0]}</button>`).join('')}<button type="button" data-del="1">O'chirish</button></div></article>`}).join(''):`<div class="empty">${rows.length?'Bu filtr bo\'yicha so\'rov yo\'q.':'Hozircha so\'rov yo\'q. Saytdan birinchi bron tushishi bilan shu yerda paydo bo\'ladi.'}</div>`};
+const startAdmin=async()=>{
+ if(started)return;started=true;
+ const[u,db]=await Promise.all([use('user'),dbP]);
+ try{owner=u?!!(await u.isOwner()):false}catch(x){owner=false}
+ if(!db||!owner){started=false;return lock('🔒','Bu bo\'lim faqat egasi uchun','Bronlar ro\'yxatini faqat sayt egasi ko\'ra oladi. Mijozlarning ma\'lumotlari boshqalarga ko\'rinmaydi.')}
+ ab.innerHTML=`<div class="kpi" id="kpi"></div><div class="tools"><input id="aq" type="search" placeholder="Ism, telefon yoki xizmat bo'yicha qidirish"><select id="af"><option value="all">Hammasi</option><option value="yangi">Yangi</option><option value="tasdiq">Tasdiqlangan</option><option value="bekor">Bekor qilingan</option></select></div><div class="cards" id="cards"><div class="empty">Yuklanmoqda…</div></div>`;
+ $('#aq').addEventListener('input',e=>{q=e.target.value.trim();draw()});
+ $('#af').addEventListener('change',e=>{flt=e.target.value;draw()});
+ const col=db.collection('bookings');
+ $('#cards').addEventListener('click',async e=>{const c=e.target.closest('.card');if(!c)return;const id=c.dataset.id,b=e.target.closest('button');if(!b)return;
+  const r=rows.find(x=>x.key===id);if(!r)return;
+  const save=fn=>{const d=docs[r.doc]||[];return col.doc(r.doc).update({items:fn(d),updated:Date.now()})};
+  try{if(b.dataset.s)await save(d=>d.map(x=>x.id===r.id?Object.assign({},x,{status:b.dataset.s}):x));else if(b.dataset.del&&c.dataset.sure){await save(d=>d.filter(x=>x.id!==r.id))}else if(b.dataset.del){c.dataset.sure=1;b.textContent='Rostdan o\'chirilsinmi?'}}catch(x){b.textContent='Xato, qayta urinib ko\'ring'}});
+ const tm=setTimeout(()=>{const c=$('#cards');if(c&&!rows.length)c.innerHTML='<div class="empty">Ma\'lumotlar hali kelmadi. Internet aloqasini tekshiring.</div>'},10000);
+ col.limit(1000).onSnapshot(s=>{if(!s.metadata.fromCache)clearTimeout(tm);docs={};rows=[];s.docs.forEach(d=>{const it=Array.isArray(d.data().items)?d.data().items:[];docs[d.id]=it;it.forEach(x=>rows.push(Object.assign({},x,{doc:d.id,key:d.id+'/'+x.id})))});rows.sort((a,b)=>(b.created||0)-(a.created||0));draw()},x=>{clearTimeout(tm);$('#cards').innerHTML='<div class="empty">Ro\'yxatni yuklab bo\'lmadi. Sahifani keyinroq oching.</div>'});
+};
+const route=()=>{if(location.hash==='#admin'){adm.classList.add('on');document.body.style.overflow='hidden';startAdmin()}else if(adm.classList.contains('on')){adm.classList.remove('on');document.body.style.overflow=''}};
+addEventListener('hashchange',route);route();
+$('#ax').addEventListener('click',()=>{location.hash='bron';adm.classList.remove('on');document.body.style.overflow=''});
+$('#cp').addEventListener('click',async e=>{const t=['Ism\tTelefon\tXizmat\tSana\tVaqt\tHolat\tIzoh'].concat(rows.map(r=>[r.name,r.phone,r.service,r.date,r.time,(ST[r.status]||ST.yangi)[0],r.note||''].join('\t'))).join('\n');
+ try{await navigator.clipboard.writeText(t);e.target.textContent='Nusxalandi — Excelga joylang'}catch(x){e.target.textContent='Nusxalab bo\'lmadi'}setTimeout(()=>e.target.textContent='Ro\'yxatni nusxalash',2500)});
+}
+</script>
+</body>
+</html>
