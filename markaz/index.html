@@ -274,10 +274,11 @@ const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+
 date.min=today();if(!date.value)date.value=today();
 const slots=()=>{const out=[];for(let m=D.open*60;m<=D.close*60-D.step;m+=D.step)out.push(pad(Math.floor(m/60))+':'+pad(m%60));return out};
 const fillTimes=()=>{const keep=time.value,now=new Date(),isToday=date.value===today();const cur=now.getHours()*60+now.getMinutes()+30;
- const s=slots().filter(t=>{if(!isToday)return true;const[h,m]=t.split(':');return h*60+ +m>=cur});
+ const s=slots().filter(t=>!((window.BAND||{})[date.value]||[]).includes(t)).filter(t=>{if(!isToday)return true;const[h,m]=t.split(':');return h*60+ +m>=cur});
  time.innerHTML=s.length?s.map(t=>`<option>${t}</option>`).join(''):'<option value="">Bugun bo\'sh vaqt qolmadi — boshqa sanani tanlang</option>';
  if(s.includes(keep))time.value=keep};
 date.addEventListener('change',fillTimes);fillTimes();
+window.BAND={};const loadBand=async()=>{const d=date.value;if(!d)return;try{const r=await fetch('https://script.google.com/macros/s/AKfycbxkZvbYOeqY_HxzapBTbC2xCarBsAQHi3nvkdUZ4YB3nhZ82l6hyiFaFZjS_SfIUpF7/exec'+'?kod=demo-markaz&sana='+encodeURIComponent(d));const j=await r.json();window.BAND[d]=j.band||[];fillTimes()}catch(_){}};date.addEventListener('change',loadBand);loadBand();
 const ph=$('#f_phone');
 const digits=v=>{let d=v.replace(/\D/g,'');if(d.startsWith('998'))d=d.slice(3);return d.slice(0,9)};
 const fmtPh=d=>'+998'+(d?' '+d.slice(0,2):'')+(d.length>2?' '+d.slice(2,5):'')+(d.length>5?' '+d.slice(5,7):'')+(d.length>7?' '+d.slice(7,9):'');
@@ -303,7 +304,7 @@ f.addEventListener('submit',async e=>{
   const ref=db.doc('bookings/'+uid);const snap=await ref.get();
   const items=(snap.exists&&Array.isArray(snap.data().items)?snap.data().items:[]).slice(-49);
   await ref.set({items:items.concat([rec]),updated:Date.now()});
-  }else{await fetch('https://script.google.com/macros/s/AKfycbxkZvbYOeqY_HxzapBTbC2xCarBsAQHi3nvkdUZ4YB3nhZ82l6hyiFaFZjS_SfIUpF7/exec',{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({kod:'demo-markaz'},rec))})}
+  }else{let j=null;try{const r=await fetch('https://script.google.com/macros/s/AKfycbxkZvbYOeqY_HxzapBTbC2xCarBsAQHi3nvkdUZ4YB3nhZ82l6hyiFaFZjS_SfIUpF7/exec',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({kod:'demo-markaz'},rec))});j=await r.json()}catch(_){}if(j&&j.band){window.BAND[rec.date]=j.bandlar||[];fillTimes();fail('Bu vaqtni hozirgina boshqa odam band qildi. Iltimos, boshqa vaqtni tanlang.');return}}
   const dd=new Date(rec.date+'T12:00').toLocaleDateString('uz-UZ',{day:'numeric',month:'long',weekday:'long'});
   done.innerHTML=`<div class="ok">✓</div><h3>Rahmat, ${esc(name)}! So'rovingiz qabul qilindi.</h3><p>${esc(D.doneText)}</p><dl><dt>${esc(D.svcLabel)}</dt><dd>${esc(rec.service)}</dd><dt>Sana</dt><dd>${esc(dd)}</dd><dt>Vaqt</dt><dd>${esc(rec.time)}</dd><dt>Telefon</dt><dd>${esc(fmtPh(d))}</dd></dl><button class="btn" type="button" id="again">Yana yozilish</button>`;
   f.style.display='none';done.classList.add('on');
