@@ -171,7 +171,7 @@ footer a{text-decoration:none}
 .reel .rail i b{position:absolute;inset:0;background:var(--acc);transform-origin:top;transform:scaleY(0)}
 @media(prefers-reduced-motion:reduce){.reel{height:auto}.reel .stage{position:relative;height:auto;display:grid}.reel figure,.reel .cap{position:relative;opacity:1!important;transform:none!important;inset:auto}.reel figure{height:70svh}.reel .cap{bottom:auto;padding:24px 0 48px}.reel .stage:after,.reel .rail{display:none}}
 </style>
-</head>
+<style>#waf{position:fixed;right:16px;bottom:88px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.25)}#waf[hidden]{display:none}.wabtn{display:block;margin:0 0 12px;padding:14px 18px;border-radius:12px;background:#25D366;color:#fff!important;font-weight:700;text-align:center;text-decoration:none}</style></head>
 <body>
 <div class="top"><div class="w"><span class="hide">Leeds city centre</span><span>Mon–Sat 9am–7pm · Sun 10am–4pm</span><a href="tel:+447700900461">+44 7700 900461</a></div></div>
 <nav><div class="w">
@@ -295,7 +295,7 @@ const fillTimes=()=>{const keep=time.value,now=new Date(),isToday=date.value===t
  time.innerHTML=s.length?s.map(t=>`<option>${t}</option>`).join(''):'<option value="">No times left today, please pick another date</option>';
  if(s.includes(keep))time.value=keep};
 date.addEventListener('change',fillTimes);fillTimes();
-window.BAND={};const loadBand=async()=>{const d=date.value;if(!d)return;try{const r=await fetch('https://script.google.com/macros/s/AKfycbxkZvbYOeqY_HxzapBTbC2xCarBsAQHi3nvkdUZ4YB3nhZ82l6hyiFaFZjS_SfIUpF7/exec'+'?kod=demo-kingsleys-barbers&sana='+encodeURIComponent(d));const j=await r.json();window.BAND[d]=j.band||[];fillTimes()}catch(_){}};date.addEventListener('change',loadBand);loadBand();
+window.BAND={};window.WA='';window.waSet=w=>{if(w)window.WA=String(w);const a=document.getElementById('waf');if(a&&window.WA){a.href='https://wa.me/'+window.WA;a.hidden=false}};window.waSet();const loadBand=async()=>{const d=date.value;if(!d)return;try{const r=await fetch('https://script.google.com/macros/s/AKfycbxkZvbYOeqY_HxzapBTbC2xCarBsAQHi3nvkdUZ4YB3nhZ82l6hyiFaFZjS_SfIUpF7/exec'+'?kod=demo-kingsleys-barbers&sana='+encodeURIComponent(d));const j=await r.json();window.BAND[d]=j.band||[];window.waSet(j.wa);fillTimes()}catch(_){}};date.addEventListener('change',loadBand);loadBand();
 const ph=$('#f_phone');
 const digits=v=>{let d=v.replace(/\D/g,'');if(d.startsWith('44'))d=d.slice(2);if(d.startsWith('0'))d=d.slice(1);return d.slice(0,10)};
 const fmtPh=d=>'+44'+(d?' '+d.slice(0,4):'')+(d.length>4?' '+d.slice(4,10):'');
@@ -321,9 +321,9 @@ f.addEventListener('submit',async e=>{
   const ref=db.doc('bookings/'+uid);const snap=await ref.get();
   const items=(snap.exists&&Array.isArray(snap.data().items)?snap.data().items:[]).slice(-49);
   await ref.set({items:items.concat([rec]),updated:Date.now()});
-  }else{let j=null;try{const r=await fetch('https://script.google.com/macros/s/AKfycbxkZvbYOeqY_HxzapBTbC2xCarBsAQHi3nvkdUZ4YB3nhZ82l6hyiFaFZjS_SfIUpF7/exec',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({kod:'demo-kingsleys-barbers'},rec))});j=await r.json()}catch(_){}if(j&&j.band){window.BAND[rec.date]=j.bandlar||[];fillTimes();fail('Sorry, that time has just been taken. Please pick another.');return}}
+  }else{let j=null;try{const r=await fetch('https://script.google.com/macros/s/AKfycbxkZvbYOeqY_HxzapBTbC2xCarBsAQHi3nvkdUZ4YB3nhZ82l6hyiFaFZjS_SfIUpF7/exec',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({kod:'demo-kingsleys-barbers'},rec))});j=await r.json()}catch(_){}if(j&&j.wa)window.waSet(j.wa);if(j&&j.band){window.BAND[rec.date]=j.bandlar||[];fillTimes();fail('Sorry, that time has just been taken. Please pick another.');return}}
   const dd=new Date(rec.date+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',weekday:'long'});
-  done.innerHTML=`<div class="ok">✓</div><h3>Thanks, ${esc(name)}! Your request is in.</h3><p>${esc(D.doneText)}</p><dl><dt>${esc(D.svcLabel)}</dt><dd>${esc(rec.service)}</dd><dt>Date</dt><dd>${esc(dd)}</dd><dt>Time</dt><dd>${esc(rec.time)}</dd><dt>Phone</dt><dd>${esc(fmtPh(d))}</dd></dl><button class="btn" type="button" id="again">Book another</button>`;
+  done.innerHTML=`<div class="ok">✓</div><h3>Thanks, ${esc(name)}! Your request is in.</h3><p>${esc(D.doneText)}</p><dl><dt>${esc(D.svcLabel)}</dt><dd>${esc(rec.service)}</dd><dt>Date</dt><dd>${esc(dd)}</dd><dt>Time</dt><dd>${esc(rec.time)}</dd><dt>Phone</dt><dd>${esc(fmtPh(d))}</dd></dl>${window.WA?`<a class="wabtn" target="_blank" rel="noopener" href="https://wa.me/${window.WA}?text=${encodeURIComponent("Hello! I've just booked on your website."+'\nName: '+rec.name+'\nService: '+rec.service+'\nDate: '+rec.date+'\nTime: '+rec.time+'\nPhone: '+rec.phone)}">Confirm on WhatsApp</a>`:''}<button class="btn" type="button" id="again">Book another</button>`;
   f.style.display='none';done.classList.add('on');
   f.reset();date.value=today();fillTimes();
   $('#again').addEventListener('click',()=>{done.classList.remove('on');f.style.display=''});
@@ -383,5 +383,6 @@ $('#cp').addEventListener('click',async e=>{const t=['Name\tPhone\tService\tDate
 })();
 }
 </script>
+<a id="waf" hidden target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" width="28" height="28" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2-.1-.1-.3-.2-.5-.3z"/></svg></a>
 </body>
 </html>
